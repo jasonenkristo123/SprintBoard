@@ -8,7 +8,7 @@
   import SidebarMenuItem from "#lib/components/ui/sidebar/sidebar-menu-item.svelte";
   import SidebarMenu from "#lib/components/ui/sidebar/sidebar-menu.svelte";
   import { page } from "$app/state";
-  import { HouseIcon, InboxIcon } from "@lucide/svelte";
+  import { HouseIcon, InboxIcon, PersonStandingIcon } from "@lucide/svelte";
 
 
   const menuItems = [
@@ -17,6 +17,9 @@
     },
     {
         title: "Projects", url: "/projects", icon:InboxIcon
+    },
+    {
+        title: "Profile", url: "/profile", icon:PersonStandingIcon
     }
   ]
 
