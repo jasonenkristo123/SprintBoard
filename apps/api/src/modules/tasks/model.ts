@@ -9,7 +9,7 @@ export const TaskModel = {
             t.Literal("medium"),
             t.Literal("high")
         ]),
-        due_date: t.Optional(t.String({ format: "date" })),
+        dueDate: t.Optional(t.String({ format: "date" })),
     }),
 
     updateBody: t.Object({
@@ -20,7 +20,7 @@ export const TaskModel = {
             t.Literal("medium"),
             t.Literal("high")
         ])),
-        due_date: t.Optional(t.String({ format: "date" })),
+        dueDate: t.Optional(t.String({ format: "date" })),
         status: t.Optional(t.Union([
             t.Literal("todo"),
             t.Literal("in_progress"),
@@ -29,11 +29,11 @@ export const TaskModel = {
     }),
 
     projectParam: t.Object({
-        projectId: t.String({ format: "uuid" })
+        id: t.String({ format: "uuid" })
     }),
 
     taskParam: t.Object({
-        projectId: t.String({ format: "uuid" }),
+        id: t.String({ format: "uuid" }),
         taskId: t.String({ format: "uuid" })
     })
 }

@@ -5,6 +5,17 @@ import type { CreateProjectInput, UpdateProjectInput } from "./model"
 
 
 export const ProjectService = {
+    async getById(id: string, userId: string) {
+        const [project] = await db
+            .select()
+            .from(projects)
+            .where(and(eq(projects.id, id), eq(projects.userId, userId)))
+            .limit(1)
+
+        return project ?? null;
+
+
+    },
     async getAllByUser(userId: string) {
         return db
             .select()

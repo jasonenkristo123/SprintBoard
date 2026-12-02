@@ -11,7 +11,7 @@
   let status = $state<Project["status"]>("active");
   let isStatusOpen = $state(false);
 
-  const statusOptions: {
+  export const statusOptions: {
     value: Project["status"];
     label: string;
     dotClass: string;

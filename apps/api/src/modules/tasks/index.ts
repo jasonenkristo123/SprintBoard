@@ -4,10 +4,10 @@ import { TaskModel } from "./model";
 import { TaskService } from "./service";
 import { auth } from "../../shared/auth";
 
-export const TaskModule = new Elysia({ prefix: "/api/projects/:projectId/tasks" })
+export const TaskModule = new Elysia({ prefix: "/api/projects/:id/tasks" })
     .use(betterAuthPlugin)
     .get("/", async ({ user, params, status }) => {
-        const data = await TaskService.getAllByProject(params.projectId, user.id);
+        const data = await TaskService.getAllByProject(params.id, user.id);
 
         if (!data) return status(404, {
             message: "Project tidak ditemukan"
@@ -19,7 +19,7 @@ export const TaskModule = new Elysia({ prefix: "/api/projects/:projectId/tasks" 
         params: TaskModel.projectParam
     })
     .post("/", async ({ body, user, params, set }) => {
-        const data = await TaskService.create(body, params.projectId, user.id);
+        const data = await TaskService.create(body, params.id, user.id);
 
         set.status = 201;
 
@@ -33,7 +33,7 @@ export const TaskModule = new Elysia({ prefix: "/api/projects/:projectId/tasks" 
         params: TaskModel.projectParam
     })
     .put("/:taskId", async ({ user, body, params, status }) => {
-        const update = await TaskService.update(params.taskId, params.projectId, body, user.id);
+        const update = await TaskService.update(params.taskId, params.id, body, user.id);
 
         if (!update) return status(404, {
             message: "Task tidak ditemukan"
@@ -50,7 +50,7 @@ export const TaskModule = new Elysia({ prefix: "/api/projects/:projectId/tasks" 
         body: TaskModel.updateBody
     })
     .delete("/:taskId", async({ user, params, status }) => {
-        const deleted = await TaskService.delete(params.taskId, params.projectId, user.id)
+        const deleted = await TaskService.delete(params.taskId, params.id, user.id)
 
         if (!deleted) return status(404, {
             message: "Task tidak ditemukan"

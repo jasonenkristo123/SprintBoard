@@ -3,6 +3,7 @@ import type { CreateProjectInput, DeleteProjectInput, Project, StatusFilter, Upd
 
 export class ProjectsStore {
     projects = $state<Project[]>([]);
+    projectDetail = $state<Project | null>(null);
     searchQuery = $state("");
     activeFilter = $state<StatusFilter>("all");
     loading = $state(false);
@@ -80,6 +81,19 @@ export class ProjectsStore {
 
     closeCreateModal() {
         this.isCreateModalOpen = false;
+    }
+
+    async getProjectById(id: string) {
+        try {
+            this.loading = true;
+
+            const res = await apiFetch<{ data: Project}>(`/api/projects/${id}`);
+            this.projectDetail = res.data;
+        } catch (error) {
+            console.error(error instanceof Error ? error.message : error);
+        } finally {
+            this.loading = false;
+        }
     }
 
     async loadProjects() {

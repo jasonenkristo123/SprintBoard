@@ -3,6 +3,7 @@ import { cors } from "@elysia/cors"
 import swagger from "@elysiajs/swagger";
 import { betterAuthPlugin } from "./shared/auth-middleware";
 import { projectsModule } from "./modules/project";
+import { TaskModule } from "./modules/tasks";
 
 const app = new Elysia()
     .use(cors({
@@ -13,10 +14,7 @@ const app = new Elysia()
     }))
     .use(swagger({ path: "/docs" }))
     .use(betterAuthPlugin)
-    .get("/api/health", () => ({
-        status: "ok",
-        message: "Sprintboard API is running"
-    }))
+    .use(TaskModule)
     .use(projectsModule)
     .listen(3000)
 

@@ -194,6 +194,7 @@
             </span>
             <a
               href={`/projects/${project.id}`}
+
               class="inline-flex items-center gap-1 text-xs font-semibold text-primary-blue hover:gap-1.5 transition-all"
             >
               Buka Proyek
