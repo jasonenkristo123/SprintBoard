@@ -33,7 +33,7 @@ export const TaskService = {
                 title: data.title,
                 description: data.description,
                 priority: data.priority,
-                dueDate: data.due_date,
+                dueDate: data.dueDate,
                 projectId
             })
             .returning();

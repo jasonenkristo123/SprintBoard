@@ -4,6 +4,7 @@ import swagger from "@elysiajs/swagger";
 import { betterAuthPlugin } from "./shared/auth-middleware";
 import { projectsModule } from "./modules/project";
 import { TaskModule } from "./modules/tasks";
+import { DashboardModule } from "./modules/dashboard";
 
 const app = new Elysia()
     .use(cors({
@@ -16,6 +17,7 @@ const app = new Elysia()
     .use(betterAuthPlugin)
     .use(TaskModule)
     .use(projectsModule)
+    .use(DashboardModule)
     .listen(3000)
 
     console.log(`running on localhost:${3000}`)
